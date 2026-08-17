@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethera | المنصة العالمية</title>
+    <style>
+        :root { --bg: #050505; --glass: rgba(255, 255, 255, 0.05); --primary: #6366f1; --text: #fff; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding: 0; }
+        
+        /* Navigation */
+        nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 500px; background: rgba(0,0,0,0.8); backdrop-filter: blur(20px); border: 1px solid #333; border-radius: 30px; display: flex; justify-content: space-around; padding: 15px; z-index: 1000; }
+        nav button { background: none; border: none; color: #888; cursor: pointer; font-size: 0.8rem; }
+        nav button.active { color: var(--primary); font-weight: bold; }
+
+        /* Screens */
+        .screen { display: none; padding: 20px; padding-bottom: 100px; }
+        .screen.active { display: block; }
+
+        /* UI Elements */
+        .card { background: var(--glass); border: 1px solid #222; border-radius: 20px; padding: 20px; margin-bottom: 15px; }
+        h1 { font-size: 1.5rem; margin-bottom: 20px; }
+        .input-box { width: 100%; background: #111; border: 1px solid #333; padding: 15px; border-radius: 10px; color: white; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشات -->
+    <div id="home" class="screen active">
+        <h1>الرئيسية</h1>
+        <div class="card">مرحباً بك في منصة المستقبل. اكتشف الفرص اليوم.</div>
+    </div>
+
+    <div id="social" class="screen">
+        <h1>المجتمع</h1>
+        <div class="card">منشور رقمي من مبدع...</div>
+    </div>
+
+    <div id="market" class="screen">
+        <h1>السوق</h1>
+        <div class="card">منتج رقمي - 99$</div>
+    </div>
+
+    <div id="ai" class="screen">
+        <h1>مساعد الذكاء الاصطناعي</h1>
+        <textarea id="aiInput" class="input-box" placeholder="اسأل المساعد الذكي..."></textarea>
+        <button onclick="askAI()" style="background:var(--primary); color:white; border:none; padding:10px 20px; border-radius:10px; margin-top:10px;">إرسال</button>
+        <div id="aiResponse" class="card" style="margin-top:20px; display:none;"></div>
+    </div>
+
+    <!-- التنقل -->
+    <nav>
+        <button class="active" onclick="showScreen('home')">الرئيسية</button>
+        <button onclick="showScreen('social')">المجتمع</button>
+        <button onclick="showScreen('market')">السوق</button>
+        <button onclick="showScreen('ai')">AI</button>
+    </nav>
+
+    <script>
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        async function askAI() {
+            const input = document.getElementById('aiInput').value;
+            const resDiv = document.getElementById('aiResponse');
+            resDiv.style.display = 'block';
+            resDiv.innerHTML = "جاري التفكير...";
+            // هنا ستضع كود الربط مع OpenAI API لاحقاً
+            setTimeout(() => { resDiv.innerHTML = "هذا رد تجريبي من الذكاء الاصطناعي: " + input; }, 1000);
+        }
+    </script>
+</body>
+</html>
